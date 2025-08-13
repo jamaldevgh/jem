@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de Jamal Eddine MOUILIDA, expert en transformation digitale : développement web, marketing, incubation et formations accessibles à tous.">
+    <meta name="keywords" content="transformation digitale, portfolio freelance, développement web, marketing digital, Oujda">
+    <title>Portfolio - Jamal Eddine MOUILIDA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body { font-family: 'Roboto', sans-serif; margin: 0; overflow-x: hidden; }
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #007bff, #00d4ff);
+            padding: 10px 30px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+            min-height: 70px;
+            transition: background 0.3s ease;
+        }
+        .header:hover { background: linear-gradient(90deg, #0056b3, #00b4d8); }
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+        }
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff7e5f, #feb47b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .logo-text span {
+            display: inline-block;
+            transform: perspective(300px) rotateX(15deg);
+            transition: transform 0.4s ease, color 0.3s;
+        }
+        .logo-text span:hover { transform: perspective(300px) rotateX(0deg) scale(1.05); color: #fff; }
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+            animation: circuitPulse 3s infinite ease-in-out;
+        }
+        @keyframes circuitPulse {
+            0% { width: 0; }
+            50% { width: 100%; }
+            100% { width: 0; }
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s, transform 0.3s;
+        }
+        .nav-menu a:hover { color: #feb47b; transform: translateY(-2px); }
+        .nav-menu a i { margin-right: 5px; }
+        .nav-menu .dropdown {
+            position: relative;
+        }
+        .nav-menu .dropdown-content {
+            display: none;
+            position: absolute;
+            background: rgba(0, 123, 255, 0.9);
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 5px;
+        }
+        .nav-menu .dropdown:hover .dropdown-content { display: block; }
+        .nav-menu .dropdown-content a {
+            padding: 12px 16px;
+            display: block;
+            color: white;
+        }
+        .nav-menu .dropdown-content a:hover { background: #0056b3; }
+        .toggle-btn {
+            display: none;
+            background: #ff7e5f;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+        .toggle-btn:hover { transform: scale(1.1); }
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .nav-menu.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgba(0, 123, 255, 0.95);
+                padding: 15px;
+                animation: slideDown 0.3s ease-out;
+            }
+            @keyframes slideDown {
+                from { transform: translateY(-100%); }
+                to { transform: translateY(0); }
+            }
+            .nav-menu.active a { margin: 10px 0; }
+            .toggle-btn { display: block; }
+        }
+        .content { margin-top: 70px; }
+        .section { padding: 80px 0; min-height: 100vh; display: flex; align-items: center; position: relative; }
+        #intro {
+            background: url('introduction-image.jpg') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            position: relative;
+            color: white;
+        }
+        #intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 123, 255, 0.6), rgba(0, 212, 255, 0.6));
+            z-index: 1;
+            animation: fadePulse 4s infinite ease-in-out;
+        }
+        @keyframes fadePulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.6; }
+        }
+        #intro .container {
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+        }
+        #intro .intro-overlay {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 126, 95, 0.5);
+            box-shadow: 0 0 20px rgba(255, 126, 95, 0.3);
+            animation: glowBorder 3s infinite alternate;
+        }
+        @keyframes glowBorder {
+            from { box-shadow: 0 0 10px rgba(255, 126, 95, 0.3); }
+            to { box-shadow: 0 0 30px rgba(255, 126, 95, 0.6); }
+        }
+        #impact { background: #f8f9fa; }
+        #parcours { background: #e9ecef; }
+        #services { background: #ffffff; }
+        #domaines { background: #f8f9fa; }
+        #action { background: linear-gradient(45deg, #007bff, #00d4ff); color: white; }
+        .section h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1.5rem; }
+        .btn-custom { background: linear-gradient(45deg, #ff7e5f, #feb47b); color: white; padding: 12px 25px; border: none; border-radius: 25px; transition: transform 0.3s, opacity 0.3s; }
+        .btn-custom:hover { transform: scale(1.1); opacity: 0.9; }
+        .animated-icon { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        .card-hover { transition: transform 0.3s; }
+        .card-hover:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <!-- Barre horizontale header -->
+    <header class="header" id="header">
+        <a href="#intro" class="logo">
+            <div class="logo-text">
+                <span>J</span><span>E</span><span>M</span>
+            </div>
+            <i class="fas fa-code fa-spin" style="color: #feb47b; margin-left: 10px; font-size: 1.2rem;"></i>
+        </a>
+        <div class="nav-menu" id="navMenu">
+            <a href="#intro"><i class="fas fa-home"></i> Accueil</a>
+            <div class="dropdown">
+                <a href="#services"><i class="fas fa-tools"></i> Services</a>
+                <div class="dropdown-content">
+                    <a href="developpement.html">Développement Web</a>
+                    <a href="strategie.html">Stratégie Digitale</a>
+                    <a href="accompagnement.html">Accompagnement</a>
+                    <a href="formation.html">Formations</a>
+                </div>
+            </div>
+            <a href="#impact"><i class="fas fa-bolt"></i> Impact</a>
+            <a href="#parcours"><i class="fas fa-user"></i> Parcours</a>
+            <a href="#domaines"><i class="fas fa-globe"></i> Domaines</a>
+            <a href="#action"><i class="fas fa-handshake"></i> Contact</a>
+            <a href="contact.html"><i class="fas fa-envelope"></i> Contactez-moi</a>
+        </div>
+        <button class="toggle-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+    </header>
+
+    <!-- Contenu principal -->
+    <div class="content">
+        <!-- Section 1 : Introduction -->
+        <section id="intro" class="section">
+            <div class="container text-center">
+                <h2 class="display-4">🌟 Votre Rêve Numérique Prend Vie Ici !</h2>
+                <div class="intro-overlay">
+                    <p class="lead">Vous sentez cette étincelle ? Vous, entrepreneur audacieux ou PME en quête de renouveau, portez des idées qui méritent de briller. Avec moi, Jamal Eddine MOUILIDA, chaque défi devient une opportunité. Laissez vos visions s’élever grâce à des solutions web sur mesure, une stratégie digitale qui captive, et un soutien entrepreneurial infaillible. Ensemble, transformons vos peurs en triomphes – osez franchir cette porte vers votre succès !</p>
+                    <a href="#services" class="btn btn-custom mt-4 animated-icon">Lancez votre aventure dès maintenant !</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 : Impact de la Transformation Digitale -->
+        <section id="impact" class="section">
+            <div class="container">
+                <h2 class="text-center">🌐 Votre Monde Se Réinvente avec le Numérique !</h2>
+                <p class="lead">Imaginez… Vos ventes explosent avec un e-commerce irrésistible. Votre savoir s’illumine via des cours interactifs. Votre santé s’épanouit avec la téléconsultation. Votre startup décolle avec des outils d’avenir. Vous, héros de votre domaine, méritez cette révolution. Mais la peur de la complexité vous freine ? Je suis là pour simplifier, guider, et amplifier votre succès – à vous de saisir cette vague transformative !</p>
+                <div class="text-center mt-4">
+                    <a href="impact.html" class="btn btn-custom">Découvrez votre pouvoir digital !</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 : Parcours et Compétences -->
+        <section id="parcours" class="section">
+            <div class="container text-center">
+                <h2>Mon Engagement : Votre Triomphe au Centre !</h2>
+                <p class="lead">Vous rêvez de grandeur, et je suis votre allié. Avec des années à dompter React, Flutter, SEO, et à propulser des startups comme ConnectRetail, j’ai appris à comprendre vos défis. Mon expertise en IA, données, et modélisation 3D se met au service de votre vision. Que vous débutiez ou dominiez, je vous accompagne – ensemble, sculptons votre légende numérique !</p>
+                <a href="about.html" class="btn btn-custom mt-4">Explorez mon soutien pour vous !</a>
+            </div>
+        </section>
+
+        <!-- Section 4 : Galerie de Services -->
+        <section id="services" class="section">
+            <div class="container">
+                <h2 class="text-center">Vos Solutions, Sculptées pour Votre Succès !</h2>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <div class="card h-100 card-hover">
+                            <div class="card-body text-center">
+                                <i class="fas fa-laptop icon" style="color: #007bff;"></i>
+                                <h5 class="card-title">Développement Web & Mobile</h5>
+                                <p class="card-text">Vous voulez une présence en ligne qui impressionne ? Obtenez des sites et apps sur mesure avec React ou Flutter – livrés en une semaine, sécurisés, pour vous !</p>
+                                <a href="developpement.html" class="btn btn-custom mt-3">Faites briller votre marque !</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 card-hover">
+                            <div class="card-body text-center">
+                                <i class="fas fa-bullhorn icon" style="color: #28a745;"></i>
+                                <h5 class="card-title">Stratégie Digitale</h5>
+                                <p class="card-text">Vous rêvez d’être vu ? Je booste votre visibilité avec un SEO puissant, des pubs Google ciblées, et une présence sociale captivante – pour vous !</p>
+                                <a href="strategie.html" class="btn btn-custom mt-3">Conquérez votre audience !</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 card-hover">
+                            <div class="card-body text-center">
+                                <i class="fas fa-lightbulb icon" style="color: #ffc107;"></i>
+                                <h5 class="card-title">Accompagnement Entrepreneurial</h5>
+                                <p class="card-text">Vous avez une idée ? Transformez-la en réalité avec un prototype en 48h et un plan sur mesure – votre succès commence ici !</p>
+                                <a href="accompagnement.html" class="btn btn-custom mt-3">Réalisez votre vision !</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 card-hover">
+                            <div class="card-body text-center">
+                                <i class="fas fa-book icon" style="color: #dc3545;"></i>
+                                <h5 class="card-title">Formations & Dépannage</h5>
+                                <p class="card-text">Vous voulez maîtriser la tech ? Apprenez Python ou résolvez vos défis en une semaine – je suis là pour vous élever !</p>
+                                <a href="formation.html" class="btn btn-custom mt-3">Développez vos talents !</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5 : Découvrez les Bénéfices pour Votre Domaine -->
+        <section id="domaines" class="section">
+            <div class="container">
+                <h2 class="text-center">🌍 Votre Domaine, Votre Triomphe Numérique !</h2>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <div class="card h-100 card-hover">
+                            <div class="card-body text-center">
+                                <i class="fas fa-shopping-cart icon" style="color: #007bff;"></i>
+                                <h5 class="card-title">Commerce & E-commerce</h5>
+                                <p class="card-text">Vous craignez la concurrence ? Transformez vos ventes avec des boutiques en ligne magnétiques – je vous guide vers la fidélité !</p>
+                                <a href="commerce.html" class="btn btn-custom mt-3">Dominez votre marché !</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 card-hover">
+                            <div class="card-body text-center">
+                                <i class="fas fa-graduation-cap icon" style="color: #28a745;"></i>
+                                <h5 class="card-title">Éducation & Formation</h5>
+                                <p class="card-text">Vous voulez inspirer ? Créez des plateformes éducatives immersives – je transforme votre savoir en impact !</p>
+                                <a href="education.html" class="btn btn-custom mt-3">Élevez vos élèves !</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 card-hover">
+                            <div class="card-body text-center">
+                                <i class="fas fa-heartbeat icon" style="color: #dc3545;"></i>
+                                <h5 class="card-title">Santé & Services Sociaux</h5>
+                                <p class="card-text">Vous cherchez à soulager ? Optimisez vos soins avec des apps fluides – je suis votre partenaire de confiance !</p>
+                                <a href="sante.html" class="btn btn-custom mt-3">Améliorez des vies !</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 card-hover">
+                            <div class="card-body text-center">
+                                <i class="fas fa-rocket icon" style="color: #ffc107;"></i>
+                                <h5 class="card-title">Entrepreneuriat & Startups</h5>
+                                <p class="card-text">Vous rêvez de décoller ? Un prototype en 48h et un plan gagnant – je fais de vous un leader !</p>
+                                <a href="startup.html" class="btn btn-custom mt-3">Lancez votre révolution !</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 card-hover">
+                            <div class="card-body text-center">
+                                <i class="fas fa-drafting-compass icon" style="color: #6f42c1;"></i>
+                                <h5 class="card-title">Architecture & Design</h5>
+                                <p class="card-text">Vous visez l’excellence ? Maîtrisez la 3D et les visuels immersifs – je sublime vos créations !</p>
+                                <a href="architecture.html" class="btn btn-custom mt-3">Créez votre chef-d’œuvre !</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6 : Appel à l’Action -->
+        <section id="action" class="section">
+            <div class="container text-center">
+                <h2 class="display-4">🌟 Votre Courage Transforme le Monde !</h2>
+                <p class="lead">Vous êtes le héros de cette histoire. Que vous rêviez d’une app révolutionnaire, d’une marque inoubliable, ou d’une startup qui change des vies, je suis à vos côtés. Avec une consultation gratuite et un plan sur mesure, osons ensemble ce premier pas. Votre vision mérite de briller – contactez-moi dès ce soir, et écrivons votre légende numérique !</p>
+                <a href="contact.html" class="btn btn-custom mt-4 animated-icon">Faites le saut vers votre succès !</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
